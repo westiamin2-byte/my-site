@@ -1,472 +1,420 @@
-<!DOCTYPE html>  <html lang="tr">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width,initial-scale=1">  
-<meta name="theme-color" content="#10091b">  
-<title>CashBet 💜</title>  
-<style>  
-*{box-sizing:border-box}  
-body{margin:0;background:#0b0712;color:white;font-family:Arial;padding-bottom:85px}  
-header{height:66px;background:#190e25;border-bottom:1px solid #493057;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}  
-.logo{font-size:24px;font-weight:900;color:#d18aff}  
-.balance{background:#30203e;padding:11px 14px;border-radius:12px;font-weight:bold}  
-.container{padding:16px}  
-.page{display:none}  
-.page.active{display:block}  
-.hero{padding:22px;border-radius:18px;background:linear-gradient(135deg,#8b36d0,#32104d);border:1px solid #a45bd3}  
-.hero h1{font-size:35px;margin:12px 0}  
-.title{font-size:21px;font-weight:bold;margin:22px 0 13px}  
-.subtitle,.muted{font-size:13px;color:#bba9ca;line-height:1.5}  
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}  
-.card,.panel{background:#1b1224;border:1px solid #493057;border-radius:16px;padding:16px}  
-.card{cursor:pointer}  
-.card .emoji{font-size:34px}  
-.card b{display:block;margin-top:10px}  
-.card p{font-size:12px;color:#bba9ca}  
-button{background:#923bd5;border:0;border-radius:12px;color:white;padding:14px;font-weight:bold;cursor:pointer;font-size:14px}  
-button:disabled{opacity:.4;cursor:not-allowed}  
-.full{width:100%;margin-top:12px}  
-.secondary{background:#30203e}  
-input,select{width:100%;padding:13px;border-radius:11px;background:#100b18;border:1px solid #604276;color:white;margin-top:9px;font-size:15px}  
-label{display:block;color:#bba9ca;font-size:12px;font-weight:bold;margin-top:15px}  
-.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}  
-.amounts button{background:#30203e;padding:12px 5px}  
-.amounts button.selected{background:#923bd5;border:1px solid #d9a5ff}  
-.center{text-align:center}  
-.wheel-wrap{width:min(265px,75vw);height:min(265px,75vw);margin:28px auto;position:relative}  
-.wheel{width:100%;height:100%;border-radius:50%;border:7px solid #dcb7ff;transition:transform 3.2s cubic-bezier(.12,.7,.15,1)}  
-.pointer{position:absolute;top:-14px;left:calc(50% - 13px);border-left:13px solid transparent;border-right:13px solid transparent;border-top:28px solid white;z-index:3}  
-.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:65px;height:65px;background:#160d21;border:4px solid #dcb7ff;border-radius:50%;display:grid;place-items:center;font-weight:bold}  
-.result{background:#281837;padding:13px;border-radius:12px;margin-top:14px;min-height:44px}  
-.big{font-size:80px;margin:20px}  
-.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #493057}  
-nav{position:fixed;bottom:0;left:0;right:0;height:75px;background:#190e25;border-top:1px solid #493057;display:flex;justify-content:space-around;align-items:center;z-index:10}  
-nav button{background:transparent;color:#bba9ca;font-size:11px;padding:7px}  
-nav span{display:block;font-size:21px;margin-bottom:4px}  
-nav button.active{color:#d18aff}  
-.item{background:#2a1b37;padding:13px;border-radius:12px;margin-top:9px}  
-</style>  
-</head>  
-<body>  <header>  
- <div class="logo">CASHBET 💜</div>  
- <div class="balance">⭐ <span id="topBalance">100</span></div>  
-</header>  <main class="container">  <section class="page active" id="home">  
- <div class="hero">  
-  <small>SANAL YILDIZ BAKİYESİ</small>  
-  <h1>⭐ <span id="balance">100</span></h1>  
-  <div class="subtitle">CASHBET ARCADE</div>  
- </div>   <div class="title">🎮 Oyunlar</div>  
- <div class="grid">  
-  <div class="card" onclick="openPage('wheel')">  
-   <div class="emoji">🎡</div><b>Renkli Çark</b>  
-   <p>%30 kazanma şansı</p>  
-  </div>  
-  <div class="card" onclick="openPage('dice')">  
-   <div class="emoji">🎲</div><b>Zar Oyunu</b>  
-   <p>6 gelirse kazan</p>  
-  </div>  
-  <div class="card" onclick="openPage('gift')">  
-   <div class="emoji">🎯</div><b>Hediye Çarkı</b>  
-   <p>Hediyeni seç</p>  
-  </div>  
-  <div class="card" onclick="openPage('rise')">  
-   <div class="emoji">📈</div><b>Yükseliş</b>  
-   <p>%25 kazanma şansı</p>  
-  </div>  
- </div>   <div class="title">🎒 Çanta</div>  
- <div class="panel">  
-  <h2>⭐ <span id="homeBag">0</span></h2>  
-  <button class="full" onclick="openPage('bag')">ÇANTAYI AÇ</button>  
- </div>  
-</section>  <!-- RENKLİ ÇARK -->  <section class="page" id="wheel">  
- <div class="title">🎡 Renkli Çark</div>  
- <div class="panel center">  
-  <div class="wheel-wrap">  
-   <div class="pointer"></div>  
-   <div class="wheel" id="wheelGraphic"  
-    style="background:conic-gradient(#a34de5 0deg 108deg,#30213c 108deg 360deg)">  
-   </div>  
-   <div class="wheel-center">CB 💜</div>  
-  </div>    <h3 id="wheelResult">Çark seni bekliyor!</h3>  
-  <p class="muted">Kazanma %30 · Kaybetme %70</p>  <label>OYUN MİKTARI</label>
 
-  <div class="amounts" id="wheelAmounts">  
-   <button class="selected" onclick="choose('wheel',20,this)">20 ⭐</button>  
-   <button onclick="choose('wheel',50,this)">50 ⭐</button>  
-   <button onclick="choose('wheel',100,this)">100 ⭐</button>  
-   <button onclick="choose('wheel',200,this)">200 ⭐</button>  
-   <button onclick="choose('wheel',500,this)">500 ⭐</button>  
-  </div>  
-  <button class="full" id="wheelBtn" onclick="spinWheel()">💜 ÇEVİR</button>  
- </div>  
-</section>  <!-- ZAR -->  <section class="page" id="dice">  
- <div class="title">🎲 Zar Oyunu</div>  
- <div class="panel center">  
-  <div class="big" id="diceFace">🎲</div>  
-  <h3 id="diceResult">Zar atmaya hazır mısın?</h3>  
-  <p class="muted">6 gelme ihtimali %20 · Kazanç 2x</p>  <label>OYUN MİKTARI</label>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091b">
+<title>CashBet 💜</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0712;color:white;font-family:Arial;padding-bottom:85px}
+header{height:66px;background:#190e25;border-bottom:1px solid #493057;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;color:#d18aff}
+.header-right{display:flex;align-items:center;gap:8px}
+.balance{background:#30203e;padding:11px 14px;border-radius:12px;font-weight:bold}
+.add-btn{background:#ffc928;color:#241400;font-size:23px;padding:7px 14px;border-radius:11px}
+.container{padding:16px}
+.page{display:none}
+.page.active{display:block}
+.hero{padding:22px;border-radius:18px;background:linear-gradient(135deg,#8b36d0,#32104d);border:1px solid #a45bd3}
+.hero h1{font-size:35px;margin:12px 0}
+.title{font-size:21px;font-weight:bold;margin:22px 0 13px}
+.subtitle,.muted{font-size:13px;color:#bba9ca;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.panel{background:#1b1224;border:1px solid #493057;border-radius:16px;padding:16px}
+.card{cursor:pointer}
+.card .emoji{font-size:34px}
+.card b{display:block;margin-top:10px}
+.card p{font-size:12px;color:#bba9ca}
+button{background:#923bd5;border:0;border-radius:12px;color:white;padding:14px;font-weight:bold;cursor:pointer;font-size:14px}
+button:disabled{opacity:.4}
+.full{width:100%;margin-top:12px}
+.secondary{background:#30203e}
+input,select{width:100%;padding:13px;border-radius:11px;background:#100b18;border:1px solid #604276;color:white;margin-top:9px;font-size:15px}
+label{display:block;color:#bba9ca;font-size:12px;font-weight:bold;margin-top:15px}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.amounts button{background:#30203e;padding:12px 5px}
+.amounts button.selected{background:#923bd5;border:1px solid #d9a5ff}
+.center{text-align:center}
+.wheel-wrap{width:min(265px,75vw);height:min(265px,75vw);margin:28px auto;position:relative}
+.wheel{width:100%;height:100%;border-radius:50%;border:7px solid #dcb7ff;transition:transform 3.2s cubic-bezier(.12,.7,.15,1)}
+.pointer{position:absolute;top:-14px;left:calc(50% - 13px);border-left:13px solid transparent;border-right:13px solid transparent;border-top:28px solid white;z-index:3}
+.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:65px;height:65px;background:#160d21;border:4px solid #dcb7ff;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.big{font-size:80px;margin:20px}
+.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #493057}
+nav{position:fixed;bottom:0;left:0;right:0;height:75px;background:#190e25;border-top:1px solid #493057;display:flex;justify-content:space-around;align-items:center;z-index:10}
+nav button{background:transparent;color:#bba9ca;font-size:11px;padding:7px}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+nav button.active{color:#d18aff}
+.item{background:#2a1b37;padding:13px;border-radius:12px;margin-top:9px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#1b1224;border:1px solid #754c91;border-radius:19px;padding:22px;width:100%;max-width:380px}
+.close{background:#30203e;float:right;padding:8px 12px}
+.notice{font-size:12px;color:#bba9ca;margin-top:12px;line-height:1.5}
+</style>
+</head>
+<body>
 
-  <div class="amounts" id="diceAmounts">  
-   <button class="selected" onclick="choose('dice',20,this)">20 ⭐</button>  
-   <button onclick="choose('dice',50,this)">50 ⭐</button>  
-   <button onclick="choose('dice',100,this)">100 ⭐</button>  
-   <button onclick="choose('dice',200,this)">200 ⭐</button>  
-   <button onclick="choose('dice',500,this)">500 ⭐</button>  
-  </div>  
-  <button class="full" id="diceBtn" onclick="rollDice()">🎲 ZARI AT</button>  
- </div>  
-</section>  <!-- HEDİYE ÇARKI -->  <section class="page" id="gift">  
- <div class="title">🎯 Hediye Çarkı</div>  
- <div class="panel">  
-  <label>İSTEDİĞİN HEDİYE</label>  
-  <select id="giftSelect" onchange="changeGift()">  
-   <option value="15|12|🧸 Plush Bear">🧸 Plush Bear — 15 ⭐</option>  
-   <option value="25|23|💝 Heart Box">💝 Heart Box — 25 ⭐</option>  
-   <option value="50|45|🎂 Birthday Cake">🎂 Birthday Cake — 50 ⭐</option>  
-   <option value="50|45|🐼 Flash Bear">🐼 Flash Bear — 50 ⭐</option>  
-   <option value="100|90|💍 Diamond Ring">💍 Diamond Ring — 100 ⭐</option>  
-   <option value="100|90|🏆 Golden Trophy">🏆 Golden Trophy — 100 ⭐</option>  
-   <option value="100|90|💎 Blue Diamond">💎 Blue Diamond — 100 ⭐</option>  
-   <option value="150|135|✨ Sparkler">✨ Sparkler — 150 ⭐</option>  
-   <option value="200|180|🦩 Flamingo Ring">🦩 Flamingo Ring — 200 ⭐</option>  
-   <option value="200|180|🎄 Holiday Wreath">🎄 Holiday Wreath — 200 ⭐</option>  
-   <option value="300|270|🐶 Snoop Dogg">🐶 Snoop Dogg — 300 ⭐</option>  
-   <option value="500|450|🔔 Jingle Bells">🔔 Jingle Bells — 500 ⭐</option>  
-  </select>    <div class="center">  
-   <div class="wheel-wrap">  
-    <div class="pointer"></div>  
-    <div class="wheel" id="giftWheel"  
-     style="background:conic-gradient(#d4a0ff 0deg 144deg,#30213c 144deg 360deg)">  
-    </div>  
-    <div class="wheel-center">💜</div>  
-   </div>     <h3 id="giftResult">Hediyeni seç!</h3>  
-   <p class="muted" id="giftPrice">Oyun maliyeti: 12 ⭐</p>  
-   <p class="muted">Kazanma %40 · Kaybetme %60</p>  <button class="full" id="giftBtn" onclick="spinGift()">💜 ÇEVİR</button>
+<header>
+ <div class="logo">CASHBET 💜</div>
+ <div class="header-right">
+  <div class="balance">⭐ <span id="topBalance">100</span></div>
+  <button class="add-btn" onclick="openDeposit()">+</button>
+ </div>
+</header>
 
-  </div>  
- </div>  
-</section>  <!-- YÜKSELİŞ -->  <section class="page" id="rise">  
- <div class="title">📈 Yükseliş</div>  
- <div class="panel center">  
-  <div class="big" id="riseFace">📈</div>  
-  <h3 id="riseResult">Grafik hazır!</h3>  
-  <p class="muted">Kazanma %25 · Kaybetme %75 · Kazanç 2x</p>  <label>OYUN MİKTARI</label>
+<main class="container">
 
-  <div class="amounts" id="riseAmounts">  
-   <button class="selected" onclick="choose('rise',20,this)">20 ⭐</button>  
-   <button onclick="choose('rise',50,this)">50 ⭐</button>  
-   <button onclick="choose('rise',100,this)">100 ⭐</button>  
-   <button onclick="choose('rise',200,this)">200 ⭐</button>  
-   <button onclick="choose('rise',500,this)">500 ⭐</button>  
-  </div>  
-  <button class="full" id="riseBtn" onclick="playRise()">📈 BAŞLAT</button>  
- </div>  
-</section>  <!-- ÇANTA -->  <section class="page" id="bag">  
- <div class="title">🎒 Çanta</div>  
- <div class="panel">  
-  <p class="muted">Kazandığın sanal yıldızlar</p>  
-  <h1>⭐ <span id="bagBalance">0</span></h1>  
-  <button class="full" onclick="collect()">BAKİYEYE AKTAR</button>  
- </div>  
- <div class="panel">  
-  <h3>🏆 Kazandığın hediyeler</h3>  
-  <div id="giftInventory" class="muted">Henüz hediye yok.</div>  
- </div>  
-</section>  <!-- PROFİL -->  <section class="page" id="profile">  
- <div class="title">👤 Profil</div>  
- <div class="panel">  
-  <h3>CASHBET 💜</h3>  
-  <div class="row"><span>Bakiye</span><b id="profileBalance">0</b></div>  
-  <div class="row"><span>Çanta</span><b id="profileBag">0</b></div>  
-  <button class="full secondary" onclick="resetGame()">VERİLERİ SIFIRLA</button>  
- </div>  
-</section>  </main>  <nav>  
- <button class="active" onclick="openPage('home',this)"><span>🏠</span>Ana Sayfa</button>  
- <button onclick="openPage('wheel',this)"><span>🎡</span>Çark</button>  
- <button onclick="openPage('dice',this)"><span>🎲</span>Zar</button>  
- <button onclick="openPage('bag',this)"><span>🎒</span>Çanta</button>  
- <button onclick="openPage('profile',this)"><span>👤</span>Profil</button>  
-</nav>  <script>  
-// SANAL OYUN VERİLERİ  
-let balance=Number(localStorage.getItem("cb_balance") ?? 100);  
-let bag=Number(localStorage.getItem("cb_bag") ?? 0);  
-let inventory=JSON.parse(localStorage.getItem("cb_gifts") || "[]");  
-  
-let selected={  
- wheel:20,  
- dice:20,  
- rise:20  
-};  
-  
-let busy={  
- wheel:false,  
- dice:false,  
- gift:false,  
- rise:false  
-};  
-  
-function update(){  
- document.getElementById("balance").textContent=balance;  
- document.getElementById("topBalance").textContent=balance;  
- document.getElementById("homeBag").textContent=bag;  
- document.getElementById("bagBalance").textContent=bag;  
- document.getElementById("profileBalance").textContent=balance;  
- document.getElementById("profileBag").textContent=bag;  
-  
- let list=document.getElementById("giftInventory");  
- list.innerHTML="";  
-  
- if(inventory.length===0){  
-  list.textContent="Henüz hediye yok.";  
- }else{  
-  inventory.forEach(item=>{  
-   let div=document.createElement("div");  
-   div.className="item";  
-   div.textContent=item;  
-   list.appendChild(div);  
-  });  
- }  
-}  
-  
-function save(){  
- localStorage.setItem("cb_balance",balance);  
- localStorage.setItem("cb_bag",bag);  
- localStorage.setItem("cb_gifts",JSON.stringify(inventory));  
- update();  
-}  
-  
-function openPage(id,button){  
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));  
- document.getElementById(id).classList.add("active");  
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));  
- if(button)button.classList.add("active");  
-}  
-  
-function choose(game,amount,button){  
- selected[game]=amount;  
- button.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));  
- button.classList.add("selected");  
-}  
-  
-// HER OYUNDA BAKİYE KONTROLÜ VE MASRAF  
-function pay(amount){  
- if(balance<=0){  
-  alert("Bakiyen 0! Oyun oynayamazsın.");  
-  return false;  
- }  
-  
- if(balance<amount){  
-  alert("Yeterli yıldızın yok! Gerekli: "+amount+" ⭐");  
-  return false;  
- }  
-  
- balance-=amount;  
- save();  
- return true;  
-}  
-  
-// KAZANÇ ÇANTAYA EKLENİR  
-function reward(amount){  
- bag+=amount;  
- save();  
-}  
-  
-// ORTAK ÇARK ANİMASYONU  
-function animateWheel(element,won,callback){  
- const wheel=document.getElementById(element);  
-  
- // Kazanan bölüm çarkın ilk 144 derecesidir.  
- // Ok üstte sabit kalır; sonuç görsel bölgeyle eşleşir.  
- let finalAngle=won  
-  ? 216+Math.random()*144  
-  : 5+Math.random()*210;  
-  
- wheel.style.transition="none";  
- wheel.style.transform="rotate(0deg)";  
- void wheel.offsetWidth;  
-  
- wheel.style.transition="transform 3.2s cubic-bezier(.12,.7,.15,1)";  
- wheel.style.transform="rotate("+(1800+finalAngle)+"deg)";  
-  
- setTimeout(callback,3300);  
-}  
-  
-// RENKLİ ÇARK  
-function spinWheel(){  
- if(busy.wheel)return;  
-  
- let amount=selected.wheel;  
- if(!pay(amount))return;  
-  
- busy.wheel=true;  
- document.getElementById("wheelBtn").disabled=true;  
-  
- let won=Math.random()<0.30;  
-  
- animateWheel("wheelGraphic",won,()=>{  
-  if(won){  
-   reward(amount*2);  
-   document.getElementById("wheelResult").textContent=  
-    "🟣 KAZANDIN! Çantana "+amount*2+" ⭐ eklendi.";  
-  }else{  
-   document.getElementById("wheelResult").textContent=  
-    "🔴 KAYBETTİN! "+amount+" ⭐ kullanıldı.";  
-  }  
-  
-  busy.wheel=false;  
-  document.getElementById("wheelBtn").disabled=false;  
- });  
-}  
-  
-// ZAR OYUNU  
-function rollDice(){  
- if(busy.dice)return;  
-  
- let amount=selected.dice;  
- if(!pay(amount))return;  
-  
- busy.dice=true;  
- document.getElementById("diceBtn").disabled=true;  
-  
- let won=Math.random()<0.20;  
- let n=won?6:Math.floor(Math.random()*5)+1;  
- let faces=["⚀","⚁","⚂","⚃","⚄","⚅"];  
- let count=0;  
-  
- let timer=setInterval(()=>{  
-  document.getElementById("diceFace").textContent=  
-   faces[Math.floor(Math.random()*6)];  
-  
-  count++;  
-  
-  if(count>=15){  
-   clearInterval(timer);  
-   document.getElementById("diceFace").textContent=faces[n-1];  
-  
-   if(won){  
-    reward(amount*2);  
-    document.getElementById("diceResult").textContent=  
-     "🎉 6 GELDİ! Çantana "+amount*2+" ⭐ eklendi.";  
-   }else{  
-    document.getElementById("diceResult").textContent=  
-     "Zar: "+n+" · Kaybettin!";  
-   }  
-  
-   busy.dice=false;  
-   document.getElementById("diceBtn").disabled=false;  
-  }  
- },90);  
-}  
-  
-// HEDİYE SEÇİMİ  
-function giftData(){  
- let parts=document.getElementById("giftSelect").value.split("|");  
- return {  
-  price:Number(parts[0]),  
-  cost:Number(parts[1]),  
-  name:parts[2]  
- };  
-}  
-  
-function changeGift(){  
- let gift=giftData();  
- document.getElementById("giftPrice").textContent=  
-  "Oyun maliyeti: "+gift.cost+" ⭐";  
-}  
-  
-// HEDİYE ÇARKI  
-function spinGift(){  
- if(busy.gift)return;  
-  
- let gift=giftData();  
-  
- if(!pay(gift.cost))return;  
-  
- busy.gift=true;  
- document.getElementById("giftBtn").disabled=true;  
-  
- let won=Math.random()<0.40;  
-  
- animateWheel("giftWheel",won,()=>{  
-  if(won){  
-   inventory.push(gift.name+" — ⭐ "+gift.price+" (Demo)");  
-   reward(gift.price);  
-   document.getElementById("giftResult").textContent=  
-    "🟡 KAZANDIN! "+gift.name+" çantana eklendi.";  
-  }else{  
-   document.getElementById("giftResult").textContent=  
-    "⚫ Boş alan! "+gift.cost+" ⭐ kullanıldı.";  
-  }  
-  
-  busy.gift=false;  
-  document.getElementById("giftBtn").disabled=false;  
-  save();  
- });  
-}  
-  
-// YÜKSELİŞ  
-function playRise(){  
- if(busy.rise)return;  
-  
- let amount=selected.rise;  
- if(!pay(amount))return;  
-  
- busy.rise=true;  
- document.getElementById("riseBtn").disabled=true;  
-  
- let won=Math.random()<0.25;  
-  
- let count=0;  
- let timer=setInterval(()=>{  
-  document.getElementById("riseFace").textContent=  
-   ["📈","⬆️","🚀","📊"][count%4];  
-  count++;  
-  
-  if(count>=12){  
-   clearInterval(timer);  
-  
-   if(won){  
-    reward(amount*2);  
-    document.getElementById("riseFace").textContent="🚀";  
-    document.getElementById("riseResult").textContent=  
-     "YÜKSELİŞ! +"+amount*2+" ⭐";  
-   }else{  
-    document.getElementById("riseFace").textContent="📉";  
-    document.getElementById("riseResult").textContent="Grafik düştü!";  
-   }  
-  
-   busy.rise=false;  
-   document.getElementById("riseBtn").disabled=false;  
-  }  
- },110);  
-}  
-  
-// ÇANTADAN BAKİYEYE AKTAR  
-function collect(){  
- if(bag<=0){  
-  alert("Çantanda yıldız yok.");  
-  return;  
- }  
-  
- balance+=bag;  
- bag=0;  
- save();  
- alert("Sanal yıldızlar bakiyene aktarıldı!");  
-}  
-  
-// SIFIRLAMA  
-function resetGame(){  
- if(!confirm("Bütün oyun verileri sıfırlansın mı?"))return;  
- balance=100;  
- bag=0;  
- inventory=[];  
- save();  
-}  
-  
-update();  
-changeGift();  
-</script>  </body>  
-</html>  
-kazanma ve kaybetme şansini yazan yerleri sil ve yukseliş yazanı sil ve bu miniapp olduğu için bakiyeyi flashgram üzerinden kaldiricaz mesela bota 50 yıldız atan kişinin appde bakiyesi 50 olcak  
-ve bakiye bakma yeri var sol üstdə onun yanına + sarı renk butonu ekle bastiğinda kaç bakiye yüklemek istiyonuz yazsın 50 yazdiğinda botda 50 yıldız odeyetek mini appde bakiye kazanın yazsın öderse mini appde 50 yıldız gelsin ödemezse gelmesin  
-bot var ve apide
+<section class="page active" id="home">
+ <div class="hero">
+  <small>SANAL YILDIZ BAKİYESİ</small>
+  <h1>⭐ <span id="balance">100</span></h1>
+  <div class="subtitle">CASHBET ARCADE</div>
+ </div>
+ <div class="title">🎮 Oyunlar</div>
+ <div class="grid">
+  <div class="card" onclick="openPage('wheel')">
+   <div class="emoji">🎡</div><b>Renkli Çark</b>
+   <p>Çarkı çevir</p>
+  </div>
+  <div class="card" onclick="openPage('dice')">
+   <div class="emoji">🎲</div><b>Zar Oyunu</b>
+   <p>Zarını at</p>
+  </div>
+  <div class="card" onclick="openPage('gift')">
+   <div class="emoji">🎯</div><b>Hediye Çarkı</b>
+   <p>Hediyeni seç</p>
+  </div>
+ </div>
+ <div class="title">🎒 Çanta</div>
+ <div class="panel">
+  <h2>⭐ <span id="homeBag">0</span></h2>
+  <button class="full" onclick="openPage('bag')">ÇANTAYI AÇ</button>
+ </div>
+</section>
+
+<section class="page" id="wheel">
+ <div class="title">🎡 Renkli Çark</div>
+ <div class="panel center">
+  <div class="wheel-wrap">
+   <div class="pointer"></div>
+   <div class="wheel" id="wheelGraphic"
+    style="background:conic-gradient(#a34de5 0deg 108deg,#30213c 108deg 360deg)">
+   </div>
+   <div class="wheel-center">CB 💜</div>
+  </div>
+  <h3 id="wheelResult">Çark seni bekliyor!</h3>
+  <label>OYUN MİKTARI</label>
+  <div class="amounts" id="wheelAmounts">
+   <button class="selected" onclick="choose('wheel',20,this)">20 ⭐</button>
+   <button onclick="choose('wheel',50,this)">50 ⭐</button>
+   <button onclick="choose('wheel',100,this)">100 ⭐</button>
+   <button onclick="choose('wheel',200,this)">200 ⭐</button>
+   <button onclick="choose('wheel',500,this)">500 ⭐</button>
+  </div>
+  <button class="full" id="wheelBtn" onclick="spinWheel()">💜 ÇEVİR</button>
+ </div>
+</section>
+
+<section class="page" id="dice">
+ <div class="title">🎲 Zar Oyunu</div>
+ <div class="panel center">
+  <div class="big" id="diceFace">🎲</div>
+  <h3 id="diceResult">Zar atmaya hazır mısın?</h3>
+  <label>OYUN MİKTARI</label>
+  <div class="amounts">
+   <button class="selected" onclick="choose('dice',20,this)">20 ⭐</button>
+   <button onclick="choose('dice',50,this)">50 ⭐</button>
+   <button onclick="choose('dice',100,this)">100 ⭐</button>
+   <button onclick="choose('dice',200,this)">200 ⭐</button>
+   <button onclick="choose('dice',500,this)">500 ⭐</button>
+  </div>
+  <button class="full" id="diceBtn" onclick="rollDice()">🎲 ZARI AT</button>
+ </div>
+</section>
+
+<section class="page" id="gift">
+ <div class="title">🎯 Hediye Çarkı</div>
+ <div class="panel">
+  <label>İSTEDİĞİN HEDİYE</label>
+  <select id="giftSelect" onchange="changeGift()">
+   <option value="15|12|🧸 Plush Bear">🧸 Plush Bear — 15 ⭐</option>
+   <option value="25|23|💝 Heart Box">💝 Heart Box — 25 ⭐</option>
+   <option value="50|45|🎂 Birthday Cake">🎂 Birthday Cake — 50 ⭐</option>
+   <option value="50|45|🐼 Flash Bear">🐼 Flash Bear — 50 ⭐</option>
+   <option value="100|90|💍 Diamond Ring">💍 Diamond Ring — 100 ⭐</option>
+   <option value="100|90|🏆 Golden Trophy">🏆 Golden Trophy — 100 ⭐</option>
+   <option value="100|90|💎 Blue Diamond">💎 Blue Diamond — 100 ⭐</option>
+   <option value="150|135|✨ Sparkler">✨ Sparkler — 150 ⭐</option>
+   <option value="200|180|🦩 Flamingo Ring">🦩 Flamingo Ring — 200 ⭐</option>
+   <option value="200|180|🎄 Holiday Wreath">🎄 Holiday Wreath — 200 ⭐</option>
+   <option value="300|270|🐶 Snoop Dogg">🐶 Snoop Dogg — 300 ⭐</option>
+   <option value="500|450|🔔 Jingle Bells">🔔 Jingle Bells — 500 ⭐</option>
+  </select>
+  <div class="center">
+   <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <div class="wheel" id="giftWheel"
+     style="background:conic-gradient(#d4a0ff 0deg 144deg,#30213c 144deg 360deg)">
+    </div>
+    <div class="wheel-center">💜</div>
+   </div>
+   <h3 id="giftResult">Hediyeni seç!</h3>
+   <p class="muted" id="giftPrice">Oyun maliyeti: 12 ⭐</p>
+   <button class="full" id="giftBtn" onclick="spinGift()">💜 ÇEVİR</button>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="bag">
+ <div class="title">🎒 Çanta</div>
+ <div class="panel">
+  <p class="muted">Kazandığın sanal yıldızlar</p>
+  <h1>⭐ <span id="bagBalance">0</span></h1>
+  <button class="full" onclick="collect()">BAKİYEYE AKTAR</button>
+ </div>
+ <div class="panel">
+  <h3>🏆 Kazandığın hediyeler</h3>
+  <div id="giftInventory" class="muted">Henüz hediye yok.</div>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <div class="title">👤 Profil</div>
+ <div class="panel">
+  <h3>CASHBET 💜</h3>
+  <div class="row"><span>Bakiye</span><b id="profileBalance">0</b></div>
+  <div class="row"><span>Çanta</span><b id="profileBag">0</b></div>
+  <button class="full secondary" onclick="resetGame()">VERİLERİ SIFIRLA</button>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="active" onclick="openPage('home',this)"><span>🏠</span>Ana Sayfa</button>
+ <button onclick="openPage('wheel',this)"><span>🎡</span>Çark</button>
+ <button onclick="openPage('dice',this)"><span>🎲</span>Zar</button>
+ <button onclick="openPage('bag',this)"><span>🎒</span>Çanta</button>
+ <button onclick="openPage('profile',this)"><span>👤</span>Profil</button>
+</nav>
+
+<div class="modal" id="depositModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeDeposit()">✕</button>
+  <h2>⭐ Bakiye Yükle</h2>
+  <p class="muted">Kaç sanal yıldız yüklemek istiyorsun?</p>
+  <input id="depositAmount" type="number" min="1" max="10000" placeholder="Örn: 50">
+  <div class="amounts">
+   <button onclick="setDeposit(20)">20 ⭐</button>
+   <button onclick="setDeposit(50)">50 ⭐</button>
+   <button onclick="setDeposit(100)">100 ⭐</button>
+   <button onclick="setDeposit(200)">200 ⭐</button>
+   <button onclick="setDeposit(500)">500 ⭐</button>
+  </div>
+  <button class="full" onclick="requestDeposit()">⭐ BAKİYE KAZANIN</button>
+  <p class="notice" id="depositMessage">Bakiye, bot tarafından doğrulanmış işlemden sonra eklenir.</p>
+ </div>
+</div>
+
+<script>
+let balance=100;
+let bag=0;
+let inventory=[];
+let selected={wheel:20,dice:20};
+let busy={wheel:false,dice:false,gift:false};
+
+/* Demo başlangıç verileri.
+   Gerçek Mini App'te bakiye bot API'sinden alınmalıdır. */
+
+function update(){
+ document.getElementById("balance").textContent=balance;
+ document.getElementById("topBalance").textContent=balance;
+ document.getElementById("homeBag").textContent=bag;
+ document.getElementById("bagBalance").textContent=bag;
+ document.getElementById("profileBalance").textContent=balance;
+ document.getElementById("profileBag").textContent=bag;
+ let list=document.getElementById("giftInventory");
+ list.innerHTML="";
+ if(!inventory.length)list.textContent="Henüz hediye yok.";
+ inventory.forEach(item=>{
+  let div=document.createElement("div");
+  div.className="item";
+  div.textContent=item;
+  list.appendChild(div);
+ });
+}
+
+function openPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
+
+function save(){
+ update();
+}
+
+function openDeposit(){
+ document.getElementById("depositModal").classList.add("show");
+}
+function closeDeposit(){
+ document.getElementById("depositModal").classList.remove("show");
+}
+function setDeposit(amount){
+ document.getElementById("depositAmount").value=amount;
+}
+
+/*
+ GERÇEK API BAĞLANTISI:
+ requestDeposit fonksiyonuna botunun ödeme API'si bağlanmalıdır.
+ İstemciden gelen miktar tek başına ödeme kanıtı değildir.
+*/
+
+async function requestDeposit(){
+ const amount=Number(document.getElementById("depositAmount").value);
+ const message=document.getElementById("depositMessage");
+
+ if(!Number.isInteger(amount)||amount<1||amount>10000){
+  message.textContent="Geçerli bir miktar gir.";
+  return;
+ }
+
+ message.textContent="Bot API bağlantısı bekleniyor. Henüz bakiye eklenmedi.";
+
+ // Burada sunucuya güvenli ödeme isteği gönderilir.
+ // Sunucu onay vermeden balance artırılmaz.
+}
+
+function choose(game,amount,button){
+ selected[game]=amount;
+ button.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+}
+
+function pay(amount){
+ if(balance<amount){
+  alert("Yeterli yıldızın yok! Gerekli: "+amount+" ⭐");
+  return false;
+ }
+ balance-=amount;
+ save();
+ return true;
+}
+
+function reward(amount){
+ bag+=amount;
+ save();
+}
+
+function animateWheel(element,won,callback){
+ const wheel=document.getElementById(element);
+ let finalAngle=won?216+Math.random()*144:5+Math.random()*210;
+ wheel.style.transition="none";
+ wheel.style.transform="rotate(0deg)";
+ void wheel.offsetWidth;
+ wheel.style.transition="transform 3.2s cubic-bezier(.12,.7,.15,1)";
+ wheel.style.transform="rotate("+(1800+finalAngle)+"deg)";
+ setTimeout(callback,3300);
+}
+
+function spinWheel(){
+ if(busy.wheel)return;
+ let amount=selected.wheel;
+ if(!pay(amount))return;
+ busy.wheel=true;
+ document.getElementById("wheelBtn").disabled=true;
+ let won=Math.random()<0.30;
+ animateWheel("wheelGraphic",won,()=>{
+  if(won){
+   reward(amount*2);
+   document.getElementById("wheelResult").textContent="🟣 KAZANDIN! Çantana "+amount*2+" ⭐ eklendi.";
+  }else{
+   document.getElementById("wheelResult").textContent="🔴 KAYBETTİN!";
+  }
+  busy.wheel=false;
+  document.getElementById("wheelBtn").disabled=false;
+ });
+}
+
+function rollDice(){
+ if(busy.dice)return;
+ let amount=selected.dice;
+ if(!pay(amount))return;
+ busy.dice=true;
+ document.getElementById("diceBtn").disabled=true;
+ let won=Math.random()<0.20;
+ let n=won?6:Math.floor(Math.random()*5)+1;
+ let faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+ let count=0;
+ let timer=setInterval(()=>{
+  document.getElementById("diceFace").textContent=faces[Math.floor(Math.random()*6)];
+  count++;
+  if(count>=15){
+   clearInterval(timer);
+   document.getElementById("diceFace").textContent=faces[n-1];
+   if(won){
+    reward(amount*2);
+    document.getElementById("diceResult").textContent="🎉 6 GELDİ! Çantana "+amount*2+" ⭐ eklendi.";
+   }else{
+    document.getElementById("diceResult").textContent="Zar: "+n+" · Kaybettin!";
+   }
+   busy.dice=false;
+   document.getElementById("diceBtn").disabled=false;
+  }
+ },90);
+}
+
+function giftData(){
+ let parts=document.getElementById("giftSelect").value.split("|");
+ return {price:Number(parts[0]),cost:Number(parts[1]),name:parts[2]};
+}
+function changeGift(){
+ let gift=giftData();
+ document.getElementById("giftPrice").textContent="Oyun maliyeti: "+gift.cost+" ⭐";
+}
+function spinGift(){
+ if(busy.gift)return;
+ let gift=giftData();
+ if(!pay(gift.cost))return;
+ busy.gift=true;
+ document.getElementById("giftBtn").disabled=true;
+ let won=Math.random()<0.40;
+ animateWheel("giftWheel",won,()=>{
+  if(won){
+   inventory.push(gift.name+" — ⭐ "+gift.price+" (Demo)");
+   reward(gift.price);
+   document.getElementById("giftResult").textContent="🟡 KAZANDIN! "+gift.name+" çantana eklendi.";
+  }else{
+   document.getElementById("giftResult").textContent="⚫ Boş alan!";
+  }
+  busy.gift=false;
+  document.getElementById("giftBtn").disabled=false;
+  save();
+ });
+}
+
+function collect(){
+ if(bag<=0){alert("Çantanda yıldız yok.");return;}
+ balance+=bag;
+ bag=0;
+ save();
+ alert("Sanal yıldızlar bakiyene aktarıldı!");
+}
+
+function resetGame(){
+ if(!confirm("Bütün oyun verileri sıfırlansın mı?"))return;
+ balance=100;
+ bag=0;
+ inventory=[];
+ save();
+}
+
+update();
+changeGift();
+</script>
+</body>
+</html>
