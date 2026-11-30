@@ -3,434 +3,754 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10091b">
-<title>CASHBET 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a35">
+<title>Star Bet</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b0712;color:white;font-family:Arial;padding-bottom:85px}
-header{height:66px;background:#190e25;border-bottom:1px solid #493057;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
-.logo{font-size:24px;font-weight:900;color:#d18aff}
-.header-right{display:flex;align-items:center;gap:8px}
-.balance{background:#30203e;padding:11px 14px;border-radius:12px;font-weight:bold}
-.add-btn{background:#ffc928;color:#241400;font-size:23px;padding:7px 14px;border-radius:11px}
-.container{padding:16px}
-.page{display:none}
-.page.active{display:block}
-.hero{padding:22px;border-radius:18px;background:linear-gradient(135deg,#8b36d0,#32104d);border:1px solid #a45bd3}
-.hero h1{font-size:35px;margin:12px 0}
-.title{font-size:21px;font-weight:bold;margin:22px 0 13px}
-.subtitle,.muted{font-size:13px;color:#bba9ca;line-height:1.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card,.panel{background:#1b1224;border:1px solid #493057;border-radius:16px;padding:16px}
-.card{cursor:pointer}
-.card .emoji{font-size:34px}
-.card b{display:block;margin-top:10px}
-.card p{font-size:12px;color:#bba9ca}
-button{background:#923bd5;border:0;border-radius:12px;color:white;padding:14px;font-weight:bold;cursor:pointer;font-size:14px}
-button:disabled{opacity:.4}
-.full{width:100%;margin-top:12px}
-.secondary{background:#30203e}
-input,select{width:100%;padding:13px;border-radius:11px;background:#100b18;border:1px solid #604276;color:white;margin-top:9px;font-size:15px}
-label{display:block;color:#bba9ca;font-size:12px;font-weight:bold;margin-top:15px}
-.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.amounts button{background:#30203e;padding:12px 5px}
-.amounts button.selected{background:#923bd5;border:1px solid #d9a5ff}
-.center{text-align:center}
-.wheel-wrap{width:min(265px,75vw);height:min(265px,75vw);margin:28px auto;position:relative}
-.wheel{width:100%;height:100%;border-radius:50%;border:7px solid #dcb7ff;transition:transform 3.2s cubic-bezier(.12,.7,.15,1)}
-.pointer{position:absolute;top:-14px;left:calc(50% - 13px);border-left:13px solid transparent;border-right:13px solid transparent;border-top:28px solid white;z-index:3}
-.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:65px;height:65px;background:#160d21;border:4px solid #dcb7ff;border-radius:50%;display:grid;place-items:center;font-weight:bold}
-.big{font-size:80px;margin:20px}
-.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #493057}
-nav{position:fixed;bottom:0;left:0;right:0;height:75px;background:#190e25;border-top:1px solid #493057;display:flex;justify-content:space-around;align-items:center;z-index:10}
-nav button{background:transparent;color:#bba9ca;font-size:11px;padding:7px}
-nav span{display:block;font-size:21px;margin-bottom:4px}
-nav button.active{color:#d18aff}
-.item{background:#2a1b37;padding:13px;border-radius:12px;margin-top:9px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}
-.modal-box{background:#1b1224;border:1px solid #754c91;border-radius:19px;padding:22px;width:100%;max-width:380px}
-.close{background:#30203e;float:right;padding:8px 12px}
-.notice{font-size:12px;color:#bba9ca;margin-top:12px;line-height:1.5}
+:root {
+  --bg:#071426;
+  --panel:#102642;
+  --blue:#268cff;
+  --white:#f4f8ff;
+  --muted:#91a9c4;
+  --green:#35d39a;
+  --red:#ff647c;
+}
+* { box-sizing:border-box }
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#102d50,#071426 55%);
+  color:var(--white);
+  font:15px system-ui,sans-serif;
+  min-height:100vh;
+}
+
+.app {
+  max-width:520px;
+  margin:auto;
+  min-height:100vh;
+  padding:env(safe-area-inset-top) 14px 90px;
+}
+
+header {
+  height:62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand { font-size:21px;font-weight:900 }
+.brand span { color:#56b4ff }
+
+.pill {
+  border:1px solid #2d5b85;
+  background:#102b49;
+  color:#cfe7ff;
+  border-radius:99px;
+  padding:8px 12px;
+  font-size:12px;
+}
+
+.balance {
+  background:linear-gradient(135deg,#153b64,#0f2744);
+  border:1px solid #2c5b86;
+  border-radius:18px;
+  padding:17px;
+  margin:8px 0 14px;
+}
+
+.muted { color:var(--muted);font-size:12px }
+.amount { font-size:29px;font-weight:900;margin:4px 0 5px }
+
+.tabs {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:14px 0;
+}
+
+.tab {
+  padding:11px 5px;
+  text-align:center;
+  border-radius:12px;
+  background:#102642;
+  color:#a9bfd8;
+  border:1px solid #1c3b5b;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.tab.active {
+  background:#174b7d;
+  border-color:#398edb;
+  color:white;
+}
+
+.section { display:none }
+.section.active { display:block }
+
+.card {
+  background:linear-gradient(145deg,#102743,#0d2038);
+  border:1px solid #1d3c5c;
+  border-radius:17px;
+  padding:15px;
+  margin:11px 0;
+}
+
+.card h3 { font-size:15px;margin:0 0 10px }
+
+.btn {
+  border:0;
+  border-radius:12px;
+  padding:12px 15px;
+  background:linear-gradient(100deg,#1978e8,#42aaff);
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.btn:disabled { opacity:.5 }
+.full { width:100% }
+
+.gamegrid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.field {
+  width:100%;
+  background:#091a2e;
+  border:1px solid #294969;
+  color:white;
+  border-radius:11px;
+  padding:12px;
+  margin:6px 0 11px;
+  font:inherit;
+}
+
+.history {
+  display:flex;
+  justify-content:space-between;
+  padding:11px 0;
+  border-bottom:1px solid #1b3856;
+  font-size:13px;
+}
+
+.wheel-wrap {
+  position:relative;
+  width:230px;
+  height:230px;
+  margin:22px auto 18px;
+}
+
+.wheel {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:8px solid #183e65;
+  background:conic-gradient(
+    from -90deg,
+    #268cff 0deg 180deg,
+    #f4f8ff 180deg 360deg
+  );
+  box-shadow:0 0 30px #168cff44;
+  transform:rotate(0deg);
+}
+
+.wheel:after {
+  content:"";
+  position:absolute;
+  inset:40%;
+  border-radius:50%;
+  background:#0c2340;
+  border:4px solid #6bbcff;
+}
+
+.pointer {
+  position:absolute;
+  z-index:2;
+  top:-9px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;
+  height:0;
+  border-left:13px solid transparent;
+  border-right:13px solid transparent;
+  border-top:27px solid #56b4ff;
+}
+
+.wheel-label {
+  position:absolute;
+  z-index:1;
+  top:50%;
+  left:50%;
+  font-weight:900;
+  font-size:14px;
+  pointer-events:none;
+}
+
+.wheel-label.blue {
+  transform:translate(-50%,-50%) translateY(-68px);
+  color:white;
+}
+
+.wheel-label.white {
+  transform:translate(-50%,-50%) translateY(68px);
+  color:#12345a;
+}
+
+.coin {
+  width:150px;
+  height:150px;
+  margin:22px auto;
+  position:relative;
+  transform-style:preserve-3d;
+}
+
+.coin-face {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:34px;
+  font-weight:900;
+  border:7px solid #8acaff;
+  backface-visibility:hidden;
+  box-shadow:0 8px 25px #0005;
+}
+
+.coin-front {
+  background:linear-gradient(135deg,#238bff,#0756b5);
+}
+
+.coin-back {
+  background:linear-gradient(135deg,#fff,#c9e7ff);
+  color:#12345a;
+  transform:rotateY(180deg);
+}
+
+.coin.flip {
+  animation:coinflip 1.25s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+@keyframes coinflip {
+  from { transform:rotateY(0) }
+  to { transform:rotateY(var(--end-rotation)) }
+}
+
+.dice {
+  font-size:88px;
+  text-align:center;
+  margin:18px auto;
+  line-height:1.3;
+  filter:drop-shadow(0 8px 12px #0005);
+}
+
+.dice.roll {
+  animation:shake .12s linear infinite;
+}
+
+@keyframes shake {
+  0% { transform:rotate(-9deg) translateY(-3px) }
+  50% { transform:rotate(9deg) translateY(3px) }
+  100% { transform:rotate(-9deg) translateY(-3px) }
+}
+
+.result {
+  text-align:center;
+  font-size:17px;
+  font-weight:900;
+  min-height:26px;
+  margin:12px 0;
+}
+
+.win { color:var(--green) }
+.lose { color:var(--red) }
+
+.bottom {
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(520px,100%);
+  padding:10px 12px;
+  background:#091a2cf2;
+  backdrop-filter:blur(12px);
+  border-top:1px solid #1e3e5d;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+}
+
+.nav {
+  border:0;
+  background:none;
+  color:#91a9c4;
+  font-size:11px;
+  padding:5px 0;
+  cursor:pointer;
+}
+
+.nav strong {
+  display:block;
+  font-size:18px;
+  margin-bottom:2px;
+}
+
+.nav.active { color:#63b8ff }
+
+.toast {
+  position:fixed;
+  left:50%;
+  bottom:100px;
+  transform:translateX(-50%);
+  background:#eaf5ff;
+  color:#09213c;
+  padding:10px 15px;
+  border-radius:12px;
+  font-weight:700;
+  display:none;
+  z-index:8;
+}
 </style>
 </head>
+
 <body>
 
+<div class="app">
+
 <header>
- <div class="logo">CASHBET 💜</div>
- <div class="header-right">
-  <div class="balance">⭐ <span id="topBalance">0</span></div>
-  <button class="add-btn" onclick="openDeposit()">+</button>
- </div>
+  <div class="brand">⭐ Star <span>Bet</span></div>
+  <div class="pill">⭐ <b id="topBalance">0</b></div>
 </header>
 
-<main class="container">
-
-<section class="page active" id="home">
- <div class="hero">
-  <small>ВИРТУАЛЬНЫЙ БАЛАНС</small>
-  <h1>⭐ <span id="balance">0</span></h1>
-  <div class="subtitle">CASHBET ARCADE</div>
- </div>
- <div class="title">🎮 Игры</div>
- <div class="grid">
-  <div class="card" onclick="openPage('wheel')">
-   <div class="emoji">🎡</div><b>Цветное колесо</b>
-   <p>Крути колесо</p>
-  </div>
-  <div class="card" onclick="openPage('dice')">
-   <div class="emoji">🎲</div><b>Игра в кости</b>
-   <p>Брось кубик</p>
-  </div>
-  <div class="card" onclick="openPage('gift')">
-   <div class="emoji">🎯</div><b>Колесо подарков</b>
-   <p>Получи подарок</p>
-  </div>
- </div>
- <div class="title">🎒 Сумка</div>
- <div class="panel">
-  <h2>⭐ <span id="homeBag">0</span></h2>
-  <button class="full" onclick="openPage('bag')">ОТКРЫТЬ СУМКУ</button>
- </div>
-</section>
-
-<section class="page" id="wheel">
- <div class="title">🎡 Цветное колесо</div>
- <div class="panel center">
-  <div class="wheel-wrap">
-   <div class="pointer"></div>
-   <div class="wheel" id="wheelGraphic"
-    style="background:conic-gradient(#a34de5 0deg 108deg,#30213c 108deg 360deg)">
-   </div>
-   <div class="wheel-center">CB 💜</div>
-  </div>
-  <h3 id="wheelResult">Колесо ждёт тебя!</h3>
-  <label>КОЛИЧЕСТВО ОЧКОВ</label>
-  <div class="amounts">
-   <button class="selected" onclick="choose('wheel',20,this)">20 ⭐</button>
-   <button onclick="choose('wheel',50,this)">50 ⭐</button>
-   <button onclick="choose('wheel',100,this)">100 ⭐</button>
-   <button onclick="choose('wheel',200,this)">200 ⭐</button>
-   <button onclick="choose('wheel',500,this)">500 ⭐</button>
-  </div>
-  <button class="full" id="wheelBtn" onclick="spinWheel()">💜 КРУТИТЬ</button>
- </div>
-</section>
-
-<section class="page" id="dice">
- <div class="title">🎲 Игра в кости</div>
- <div class="panel center">
-  <div class="big" id="diceFace">🎲</div>
-  <h3 id="diceResult">Готов бросить кубик?</h3>
-  <label>КОЛИЧЕСТВО ОЧКОВ</label>
-  <div class="amounts">
-   <button class="selected" onclick="choose('dice',20,this)">20 ⭐</button>
-   <button onclick="choose('dice',50,this)">50 ⭐</button>
-   <button onclick="choose('dice',100,this)">100 ⭐</button>
-   <button onclick="choose('dice',200,this)">200 ⭐</button>
-   <button onclick="choose('dice',500,this)">500 ⭐</button>
-  </div>
-  <button class="full" id="diceBtn" onclick="rollDice()">🎲 БРОСИТЬ КУБИК</button>
- </div>
-</section>
-
-<section class="page" id="gift">
- <div class="title">🎯 Колесо подарков</div>
- <div class="panel">
-  <label>ВЫБЕРИ ПОДАРОК</label>
-  <select id="giftSelect" onchange="changeGift()">
-   <option value="15|12|🧸 Плюшевый мишка">🧸 Плюшевый мишка — 15 ⭐</option>
-   <option value="25|23|💝 Коробка-сердце">💝 Коробка-сердце — 25 ⭐</option>
-   <option value="50|45|🎂 Торт на день рождения">🎂 Торт на день рождения — 50 ⭐</option>
-   <option value="50|45|🐼 Медвежонок Flash">🐼 Медвежонок Flash — 50 ⭐</option>
-   <option value="100|90|💍 Бриллиантовое кольцо">💍 Бриллиантовое кольцо — 100 ⭐</option>
-   <option value="100|90|🏆 Золотой кубок">🏆 Золотой кубок — 100 ⭐</option>
-   <option value="100|90|💎 Голубой бриллиант">💎 Голубой бриллиант — 100 ⭐</option>
-   <option value="150|135|✨ Бенгальский огонь">✨ Бенгальский огонь — 150 ⭐</option>
-   <option value="200|180|🦩 Кольцо-фламинго">🦩 Кольцо-фламинго — 200 ⭐</option>
-   <option value="200|180|🎄 Праздничный венок">🎄 Праздничный венок — 200 ⭐</option>
-   <option value="300|270|🐶 Снуп Догг">🐶 Снуп Догг — 300 ⭐</option>
-   <option value="500|450|🔔 Колокольчики">🔔 Колокольчики — 500 ⭐</option>
-  </select>
-  <div class="center">
-   <div class="wheel-wrap">
-    <div class="pointer"></div>
-    <div class="wheel" id="giftWheel"
-     style="background:conic-gradient(#d4a0ff 0deg 144deg,#30213c 144deg 360deg)">
-    </div>
-    <div class="wheel-center">💜</div>
-   </div>
-   <h3 id="giftResult">Выбери подарок!</h3>
-   <p class="muted" id="giftPrice">Стоимость игры: 12 ⭐</p>
-   <button class="full" id="giftBtn" onclick="spinGift()">💜 КРУТИТЬ</button>
-  </div>
- </div>
-</section>
-
-<section class="page" id="bag">
- <div class="title">🎒 Сумка</div>
- <div class="panel">
-  <p class="muted">Твои выигранные виртуальные звёзды</p>
-  <h1>⭐ <span id="bagBalance">0</span></h1>
-  <button class="full" onclick="collect()">ПЕРЕВЕСТИ НА БАЛАНС</button>
- </div>
- <div class="panel">
-  <h3>🏆 Выигранные подарки</h3>
-  <div id="giftInventory" class="muted">Подарков пока нет.</div>
- </div>
-</section>
-
-<section class="page" id="profile">
- <div class="title">👤 Профиль</div>
- <div class="panel">
-  <h3>CASHBET 💜</h3>
-  <div class="row"><span>Баланс</span><b id="profileBalance">0</b></div>
-  <div class="row"><span>Сумка</span><b id="profileBag">0</b></div>
-  <button class="full secondary" onclick="resetGame()">СБРОСИТЬ ДАННЫЕ</button>
- </div>
-</section>
-
-</main>
-
-<nav>
- <button class="active" onclick="openPage('home',this)"><span>🏠</span>Главная</button>
- <button onclick="openPage('wheel',this)"><span>🎡</span>Колесо</button>
- <button onclick="openPage('dice',this)"><span>🎲</span>Кости</button>
- <button onclick="openPage('bag',this)"><span>🎒</span>Сумка</button>
- <button onclick="openPage('profile',this)"><span>👤</span>Профиль</button>
-</nav>
-
-<div class="modal" id="depositModal">
- <div class="modal-box">
-  <button class="close" onclick="closeDeposit()">✕</button>
-  <h2>⭐ Пополнить баланс</h2>
-  <p class="muted">Демо-очки не имеют денежной стоимости.</p>
-  <input id="depositAmount" type="number" min="1" max="10000" placeholder="Например: 50">
-  <div class="amounts">
-   <button onclick="setDeposit(20)">20 ⭐</button>
-   <button onclick="setDeposit(50)">50 ⭐</button>
-   <button onclick="setDeposit(100)">100 ⭐</button>
-   <button onclick="setDeposit(200)">200 ⭐</button>
-   <button onclick="setDeposit(500)">500 ⭐</button>
-  </div>
-  <button class="full" onclick="requestDeposit()">ПОЛУЧИТЬ ДЕМО-ОЧКИ</button>
-  <p class="notice" id="depositMessage">Пополнение через Flashgram пока не подключено.</p>
- </div>
+<div class="balance">
+  <div class="muted">ВАШ БАЛАНС</div>
+  <div class="amount">⭐ <span id="balance">0</span></div>
+  <div class="muted">Баланс пополняется через Telegram-бота.</div>
 </div>
 
+<div class="tabs">
+  <button class="tab active" data-tab="wheel">🔵 Синий / Белый</button>
+  <button class="tab" data-tab="coin">🪙 Орёл / Решка</button>
+  <button class="tab" data-tab="dice">🎲 Кубик</button>
+</div>
+
+<section id="wheel" class="section active">
+<div class="card">
+
+<h3>🔵 Синий / Белый — колесо</h3>
+
+<div class="wheel-wrap">
+<div class="pointer"></div>
+<div class="wheel" id="wheelGraphic"></div>
+<div class="wheel-label blue">СИНИЙ</div>
+<div class="wheel-label white">БЕЛЫЙ</div>
+</div>
+
+<label class="muted">Ставка (⭐)</label>
+
+<input class="field" id="wheelBet"
+type="number" min="1" value="5">
+
+<button class="btn full" id="wheelBtn"
+onclick="spinWheel()">
+Крутить колесо
+</button>
+
+<div class="result" id="wheelResult"></div>
+
+</div>
+</section>
+
+<section id="coin" class="section">
+<div class="card">
+
+<h3>🪙 Орёл или решка</h3>
+
+<div class="coin" id="coinGraphic">
+<div class="coin-face coin-front">ОРЁЛ</div>
+<div class="coin-face coin-back">РЕШКА</div>
+</div>
+
+<label class="muted">Ставка (⭐)</label>
+
+<input class="field" id="coinBet"
+type="number" min="1" value="5">
+
+<label class="muted">Ваш выбор</label>
+
+<select class="field" id="coinChoice">
+<option value="heads">Орёл</option>
+<option value="tails">Решка</option>
+</select>
+
+<button class="btn full" id="coinBtn"
+onclick="flipCoin()">
+Бросить монету
+</button>
+
+<div class="result" id="coinResult"></div>
+
+</div>
+</section>
+
+<section id="dice" class="section">
+<div class="card">
+
+<h3>🎲 Бросок кубика</h3>
+
+<div class="dice" id="diceGraphic">⚄</div>
+
+<label class="muted">Ставка (⭐)</label>
+
+<input class="field" id="diceBet"
+type="number" min="1" value="5">
+
+<label class="muted">Выберите число</label>
+
+<select class="field" id="diceChoice">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5" selected>5</option>
+<option value="6">6</option>
+</select>
+
+<button class="btn full" id="diceBtn"
+onclick="rollDice()">
+Бросить кубик
+</button>
+
+<div class="result" id="diceResult"></div>
+
+</div>
+</section>
+
+<section id="profile" class="section">
+<div class="card">
+
+<h3>👤 Профиль</h3>
+
+<div class="history">
+<span>Пользователь</span>
+<b id="username">Пользователь Star Bet</b>
+</div>
+
+<div class="history">
+<span>Баланс</span>
+<b>⭐ <span id="profileBalance">0</span></b>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>📜 История операций</h3>
+
+<div id="history">
+<p class="muted">Операций пока нет.</p>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<nav class="bottom">
+
+<button class="nav active" data-page="wheel">
+<strong>🔵</strong>Колесо
+</button>
+
+<button class="nav" data-page="coin">
+<strong>🪙</strong>Монета
+</button>
+
+<button class="nav" data-page="dice">
+<strong>🎲</strong>Кубик
+</button>
+
+<button class="nav" data-page="profile">
+<strong>👤</strong>Профиль
+</button>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const STORAGE_KEY="cashbet_demo_v1";
-let saved={};
-try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}catch(e){saved={}}
 
-let balance=Number.isInteger(saved.balance)&&saved.balance>=0?saved.balance:0;
-let bag=Number.isInteger(saved.bag)&&saved.bag>=0?saved.bag:0;
-let inventory=Array.isArray(saved.inventory)?saved.inventory:[];
-let selected={wheel:20,dice:20};
-let busy={wheel:false,dice:false,gift:false};
+let balance = 0;
+let busy = false;
+let historyItems = [];
 
-function persist(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify({balance,bag,inventory}));
+const $ = id => document.getElementById(id);
+
+const faces = [
+'⚀','⚁','⚂','⚃','⚄','⚅'
+];
+
+function updateBalance() {
+  ['balance','topBalance','profileBalance']
+  .forEach(id => {
+    $(id).textContent = balance;
+  });
 }
 
-function update(){
- document.getElementById("balance").textContent=balance;
- document.getElementById("topBalance").textContent=balance;
- document.getElementById("homeBag").textContent=bag;
- document.getElementById("bagBalance").textContent=bag;
- document.getElementById("profileBalance").textContent=balance;
- document.getElementById("profileBag").textContent=bag;
+function toast(message) {
+  const t = $('toast');
+  t.textContent = message;
+  t.style.display = 'block';
 
- const list=document.getElementById("giftInventory");
- list.innerHTML="";
- if(!inventory.length)list.textContent="Подарков пока нет.";
+  clearTimeout(window.toastTimer);
 
- inventory.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.textContent=item;
-  list.appendChild(div);
- });
+  window.toastTimer = setTimeout(() => {
+    t.style.display = 'none';
+  },2200);
 }
 
-function save(){
- persist();
- update();
+function addHistory(label,delta) {
+  historyItems.unshift({label,delta});
+
+  $('history').innerHTML = historyItems.map(x => `
+    <div class="history">
+      <span>${x.label}</span>
+      <b style="color:${x.delta>=0?'#35d39a':'#ff647c'}">
+        ${x.delta>=0?'+':''}${x.delta} ⭐
+      </b>
+    </div>
+  `).join('');
 }
 
-function openPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
+function validBet(id) {
+  const amount = Number($(id).value);
+
+  if(!Number.isInteger(amount) || amount < 1) {
+    toast('Введите правильную сумму ставки');
+    return null;
+  }
+
+  if(amount > balance) {
+    toast('Недостаточно средств. Пополните баланс через бота.');
+    return null;
+  }
+
+  return amount;
 }
 
-function openDeposit(){
- document.getElementById("depositModal").classList.add("show");
-}
-function closeDeposit(){
- document.getElementById("depositModal").classList.remove("show");
-}
-function setDeposit(amount){
- document.getElementById("depositAmount").value=amount;
-}
-function requestDeposit(){
- document.getElementById("depositMessage").textContent=
- "Пополнение пока отключено. Баланс не изменён.";
-}
+function settle(label,bet,won) {
+  if(won) {
+    balance += bet;
+    addHistory(label,bet);
+    return true;
+  }
 
-function choose(game,amount,button){
- selected[game]=amount;
- button.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
- button.classList.add("selected");
-}
-
-function pay(amount){
- if(balance<amount){
-  alert("Недостаточно игровых очков! Нужно: "+amount+" ⭐");
+  addHistory(label,-bet);
   return false;
- }
- balance-=amount;
- save();
- return true;
 }
 
-function reward(amount){
- bag+=amount;
- save();
+function setBusy(ids,state) {
+  ids.forEach(id => {
+    $(id).disabled = state;
+  });
+
+  busy = state;
 }
 
-function animateWheel(element,won,callback){
- const wheel=document.getElementById(element);
- const finalAngle=won?216+Math.random()*144:5+Math.random()*210;
+/* СИНЕЕ / БЕЛОЕ КОЛЕСО */
 
- wheel.style.transition="none";
- wheel.style.transform="rotate(0deg)";
- void wheel.offsetWidth;
+function spinWheel() {
+  if(busy) return;
 
- wheel.style.transition="transform 3.2s cubic-bezier(.12,.7,.15,1)";
- wheel.style.transform="rotate("+(1800+finalAngle)+"deg)";
- setTimeout(callback,3300);
+  const bet = validBet('wheelBet');
+  if(bet === null) return;
+
+  setBusy(['wheelBtn'],true);
+
+  balance -= bet;
+  updateBalance();
+
+  const won = Math.random() < 0.35;
+  const wheel = $('wheelGraphic');
+  const current = Number(wheel.dataset.rotation || 0);
+  const extra = 360 * 5 + (won ? 0 : 180);
+  const target = current + extra;
+
+  wheel.style.transition =
+    'transform 4.2s cubic-bezier(.12,.72,.12,1)';
+
+  wheel.style.transform = `rotate(${target}deg)`;
+  wheel.dataset.rotation = String(target % 360);
+
+  setTimeout(() => {
+    const ok = settle('Синее / Белое колесо',bet,won);
+    updateBalance();
+
+    $('wheelResult').textContent =
+      ok ? 'ВЫ ВЫИГРАЛИ! +' + bet + ' ⭐' : 'ВЫ ПРОИГРАЛИ';
+
+    $('wheelResult').className =
+      'result ' + (ok ? 'win' : 'lose');
+
+    setBusy(['wheelBtn'],false);
+  },4300);
 }
 
-function spinWheel(){
- if(busy.wheel)return;
- const amount=selected.wheel;
- if(!pay(amount))return;
+/* ОРЁЛ ИЛИ РЕШКА */
 
- busy.wheel=true;
- document.getElementById("wheelBtn").disabled=true;
- const won=Math.random()<0.30;
+function flipCoin() {
+  if(busy) return;
 
- animateWheel("wheelGraphic",won,()=>{
-  if(won){
-   reward(amount*2);
-   document.getElementById("wheelResult").textContent=
-    "🟣 ПОБЕДА! В сумку добавлено "+amount*2+" ⭐.";
-  }else{
-   document.getElementById("wheelResult").textContent="🔴 НЕ ПОВЕЗЛО!";
+  const bet = validBet('coinBet');
+  if(bet === null) return;
+
+  setBusy(['coinBtn'],true);
+
+  balance -= bet;
+  updateBalance();
+
+  const won = Math.random() < 0.35;
+  const choice = $('coinChoice').value;
+
+  const resultSide = won
+    ? choice
+    : (choice === 'heads' ? 'tails' : 'heads');
+
+  const coin = $('coinGraphic');
+
+  coin.classList.remove('flip');
+
+  coin.style.setProperty(
+    '--end-rotation',
+    resultSide === 'heads' ? '1440deg' : '1620deg'
+  );
+
+  void coin.offsetWidth;
+  coin.classList.add('flip');
+
+  setTimeout(() => {
+    const ok = settle('Орёл / Решка',bet,won);
+    updateBalance();
+
+    $('coinResult').textContent =
+      (resultSide === 'heads' ? 'ОРЁЛ' : 'РЕШКА')
+      + ' — '
+      + (ok ? 'ВЫ ВЫИГРАЛИ! +' + bet + ' ⭐' : 'ВЫ ПРОИГРАЛИ');
+
+    $('coinResult').className =
+      'result ' + (ok ? 'win' : 'lose');
+
+    setBusy(['coinBtn'],false);
+  },1300);
+}
+
+/* КУБИК */
+
+function rollDice() {
+  if(busy) return;
+
+  const bet = validBet('diceBet');
+  if(bet === null) return;
+
+  setBusy(['diceBtn'],true);
+
+  balance -= bet;
+  updateBalance();
+
+  const won = Math.random() < 0.35;
+  const chosen = Number($('diceChoice').value);
+
+  const result = won
+    ? chosen
+    : (chosen % 6) + 1;
+
+  const die = $('diceGraphic');
+  die.classList.add('roll');
+
+  let ticks = 0;
+
+  const timer = setInterval(() => {
+    die.textContent =
+      faces[Math.floor(Math.random()*6)];
+
+    ticks++;
+
+    if(ticks >= 14) {
+      clearInterval(timer);
+
+      die.classList.remove('roll');
+      die.textContent = faces[result-1];
+
+      const ok = settle('Бросок кубика',bet,won);
+      updateBalance();
+
+      $('diceResult').textContent =
+        'Результат: ' + result + ' — '
+        + (ok ? 'ВЫ ВЫИГРАЛИ! +' + bet + ' ⭐' : 'ВЫ ПРОИГРАЛИ');
+
+      $('diceResult').className =
+        'result ' + (ok ? 'win' : 'lose');
+
+      setBusy(['diceBtn'],false);
+    }
+  },100);
+}
+
+/* МЕНЮ */
+
+function showPage(page) {
+  document.querySelectorAll('.section')
+  .forEach(s => {
+    s.classList.toggle('active',s.id === page);
+  });
+
+  document.querySelectorAll('.nav')
+  .forEach(b => {
+    b.classList.toggle('active',b.dataset.page === page);
+  });
+
+  document.querySelectorAll('.tab')
+  .forEach(b => {
+    b.classList.toggle('active',b.dataset.tab === page);
+  });
+}
+
+document.querySelectorAll('.nav').forEach(b => {
+  b.addEventListener('click',() => {
+    showPage(b.dataset.page);
+  });
+});
+
+document.querySelectorAll('.tab').forEach(b => {
+  b.addEventListener('click',() => {
+    showPage(b.dataset.tab);
+  });
+});
+
+/* TELEGRAM MINI APP */
+
+if(window.Telegram?.WebApp) {
+  Telegram.WebApp.ready();
+
+  const user =
+    Telegram.WebApp.initDataUnsafe?.user;
+
+  if(user) {
+    $('username').textContent =
+      user.first_name || 'Пользователь Telegram';
   }
-  busy.wheel=false;
-  document.getElementById("wheelBtn").disabled=false;
- });
 }
 
-function rollDice(){
- if(busy.dice)return;
- const amount=selected.dice;
- if(!pay(amount))return;
+updateBalance();
 
- busy.dice=true;
- document.getElementById("diceBtn").disabled=true;
-
- const won=Math.random()<0.20;
- const n=won?6:Math.floor(Math.random()*5)+1;
- const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
- let count=0;
-
- const timer=setInterval(()=>{
-  document.getElementById("diceFace").textContent=
-   faces[Math.floor(Math.random()*6)];
-  count++;
-
-  if(count>=15){
-   clearInterval(timer);
-   document.getElementById("diceFace").textContent=faces[n-1];
-
-   if(won){
-    reward(amount*2);
-    document.getElementById("diceResult").textContent=
-     "🎉 ВЫПАЛО 6! В сумку добавлено "+amount*2+" ⭐.";
-   }else{
-    document.getElementById("diceResult").textContent=
-     "Выпало: "+n+" · Не повезло!";
-   }
-
-   busy.dice=false;
-   document.getElementById("diceBtn").disabled=false;
-  }
- },90);
-}
-
-function giftData(){
- const parts=document.getElementById("giftSelect").value.split("|");
- return {price:Number(parts[0]),cost:Number(parts[1]),name:parts[2]};
-}
-
-function changeGift(){
- const gift=giftData();
- document.getElementById("giftPrice").textContent=
-  "Стоимость игры: "+gift.cost+" ⭐";
-}
-
-function spinGift(){
- if(busy.gift)return;
- const gift=giftData();
- if(!pay(gift.cost))return;
-
- busy.gift=true;
- document.getElementById("giftBtn").disabled=true;
- const won=Math.random()<0.40;
-
- animateWheel("giftWheel",won,()=>{
-  if(won){
-   inventory.push(gift.name+" — ⭐ "+gift.price+" (Демо)");
-   reward(gift.price);
-   document.getElementById("giftResult").textContent=
-    "🟡 ПОБЕДА! "+gift.name+" добавлен в сумку.";
-  }else{
-   document.getElementById("giftResult").textContent="⚫ Пустой сектор!";
-  }
-
-  busy.gift=false;
-  document.getElementById("giftBtn").disabled=false;
-  save();
- });
-}
-
-function collect(){
- if(bag<=0){
-  alert("В сумке нет звёзд.");
-  return;
- }
- balance+=bag;
- bag=0;
- save();
- alert("Игровые очки переведены на баланс!");
-}
-
-function resetGame(){
- if(!confirm("Сбросить все игровые данные?"))return;
- balance=0;
- bag=0;
- inventory=[];
- save();
-}
-
-update();
-changeGift();
 </script>
+
 </body>
 </html>
+
 
