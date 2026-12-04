@@ -3,35 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Star Casino</title>
+<title>Crystalbet</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; }
-  body { margin: 0; padding: 14px; background: #0f172a; color: #f8fafc; }
-  .header { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 16px; border-radius: 14px; margin-bottom: 14px; border: 1px solid #334155; }
-  .bal-box { font-size: 18px; font-weight: 800; color: #facc15; }
-  .deposit-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-  .tab { flex: 1; padding: 12px; background: #1e293b; border: 1px solid #334155; color: #94a3b8; border-radius: 12px; font-weight: 700; text-align: center; cursor: pointer; }
-  .tab.active { background: #3b82f6; color: #fff; border-color: #60a5fa; }
-  .card { background: #1e293b; border-radius: 16px; padding: 16px; border: 1px solid #334155; }
+  body {
+    margin: 0;
+    padding: 12px;
+    background: #07080c;
+    color: #f3f4f6;
+    min-height: 100vh;
+  }
 
-  /* UÇAK (CRASH) */
-  .crash-screen { height: 190px; background: radial-gradient(circle at bottom, #1e3a8a, #090d16); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 14px; border: 1px solid #2563eb; }
-  .plane { font-size: 46px; transition: transform 0.2s; }
-  .multiplier { font-size: 42px; font-weight: 900; color: #fff; margin-top: 6px; }
-  .status-txt { font-size: 13px; color: #93c5fd; margin-top: 6px; font-weight: 600; text-align: center; padding: 0 10px; }
+  /* ÜST BAR: SOLDA BAKİYE + YÜKLE/ÇIKAR, SAĞDA CRYSTALBET */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #11131a;
+    border: 1px solid #232736;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .left-wallet {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bal-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #191c27;
+    border: 1px solid #2e3347;
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #facc15;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .bal-pill:active { transform: scale(0.97); border-color: #facc15; }
+  .btn-top-add {
+    background: #facc15;
+    color: #090a0f;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-top-out {
+    background: #1b1e2b;
+    color: #e5e7eb;
+    border: 1px solid #32374d;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .brand-logo {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+  .brand-yellow { color: #facc15; }
+  .brand-white { color: #ffffff; }
+
+  /* SEKMELER */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab {
+    flex: 1;
+    padding: 11px;
+    background: #11131a;
+    border: 1px solid #232736;
+    color: #9ca3af;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: #191c27;
+    color: #facc15;
+    border-color: #facc15;
+  }
+
+  /* OYUN KARTI */
+  .card {
+    background: #11131a;
+    border: 1px solid #232736;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+
+  /* UÇAK EKRANI */
+  .crash-screen {
+    height: 195px;
+    background: radial-gradient(circle at 50% 80%, #1c1917 0%, #0b0c10 75%);
+    border: 1px solid #262a3a;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    padding: 0 10px;
+    text-align: center;
+  }
+  .plane { font-size: 46px; line-height: 1.1; }
+  .multiplier { font-size: 42px; font-weight: 900; color: #ffffff; margin-top: 6px; }
+  .status-txt { font-size: 13px; color: #9ca3af; margin-top: 6px; font-weight: 600; }
   .crashed { color: #ef4444 !important; }
   .won { color: #22c55e !important; }
 
-  /* ÇARK (2X) */
-  .wheel-area { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 0 14px; position: relative; }
+  /* ÇARK EKRANI */
+  .wheel-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 0 14px;
+  }
   .pointer {
     width: 0; height: 0;
     border-left: 14px solid transparent;
     border-right: 14px solid transparent;
     border-top: 26px solid #facc15;
-    filter: drop-shadow(0 2px 6px rgba(250, 204, 21, 0.7));
+    filter: drop-shadow(0 2px 8px rgba(250, 204, 21, 0.55));
     margin-bottom: -8px;
     z-index: 10;
   }
@@ -39,18 +152,18 @@
     width: 220px;
     height: 220px;
     border-radius: 50%;
-    border: 6px solid #334155;
-    box-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
+    border: 5px solid #2a2f42;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.75);
     background: conic-gradient(
       #ffffff 0deg 36deg,
       #dc2626 36deg 72deg,
-      #b91c1c 72deg 108deg,
+      #991b1b 72deg 108deg,
       #dc2626 108deg 144deg,
-      #b91c1c 144deg 180deg,
+      #991b1b 144deg 180deg,
       #dc2626 180deg 216deg,
-      #b91c1c 216deg 252deg,
+      #991b1b 216deg 252deg,
       #dc2626 252deg 288deg,
-      #b91c1c 288deg 324deg,
+      #991b1b 288deg 324deg,
       #dc2626 324deg 360deg
     );
     transition: transform 3.4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
@@ -62,42 +175,129 @@
     transform: translate(-50%, -50%);
     width: 44px; height: 44px;
     border-radius: 50%;
-    background: #0f172a;
-    border: 3px solid #facc15;
+    background: #0b0c10;
+    border: 2px solid #facc15;
     color: #facc15;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 900;
     display: flex; align-items: center; justify-content: center;
     z-index: 5;
   }
-  .wheel-legend { display: flex; gap: 16px; margin-top: 12px; font-size: 12px; color: #cbd5e1; }
-  .dot-white { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ffffff; margin-right: 4px; }
-  .dot-red { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #dc2626; margin-right: 4px; }
+  .wheel-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #d1d5db;
+  }
+  .dot-white { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ffffff; margin-right: 5px; }
+  .dot-red { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #dc2626; margin-right: 5px; }
 
-  .input-row { display: flex; gap: 8px; margin-bottom: 12px; }
-  input[type="number"] { flex: 1; background: #0f172a; border: 1px solid #475569; color: #fff; padding: 12px; border-radius: 10px; font-size: 16px; font-weight: 700; outline: none; }
-  .quick-btn { background: #334155; color: #fff; border: none; padding: 0 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-  .action-btn { width: 100%; padding: 15px; border: none; border-radius: 12px; font-size: 17px; font-weight: 800; cursor: pointer; background: #22c55e; color: #052e16; }
-  .action-btn.cashout { background: #facc15; color: #422006; }
-  .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  /* KONTROLLER */
+  .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  input[type="number"], input[type="text"] {
+    flex: 1;
+    background: #090a0f;
+    border: 1px solid #2b3044;
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    outline: none;
+  }
+  input:focus { border-color: #facc15; }
+  .quick-btn {
+    background: #1b1e2b;
+    color: #e5e7eb;
+    border: 1px solid #2d3247;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .action-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    background: #facc15;
+    color: #090a0f;
+  }
+  .action-btn.cashout {
+    background: #22c55e;
+    color: #052e16;
+  }
+  .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  /* YILDIZ EKLEME PENCERESİ */
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; padding: 20px; z-index: 99; }
-  .modal-box { background: #1e293b; padding: 20px; border-radius: 16px; width: 100%; max-width: 340px; text-align: center; }
-  .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
-  .pkg-btn { background: #0f172a; border: 1px solid #f59e0b; color: #facc15; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 16px; cursor: pointer; }
+  /* MODALLAR (YÜKLE / ÇIKAR) */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 99;
+  }
+  .modal-box {
+    background: #11131a;
+    border: 1px solid #272c3d;
+    border-radius: 16px;
+    padding: 18px;
+    width: 100%;
+    max-width: 350px;
+  }
+  .modal-title { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: #ffffff; }
+  .modal-sub { margin: 0 0 14px; font-size: 13px; color: #9ca3af; line-height: 1.4; }
+  .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .pkg-btn {
+    background: #181b26;
+    border: 1px solid #2e344a;
+    color: #facc15;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .modal-close {
+    width: 100%;
+    margin-top: 8px;
+    background: #1a1d29;
+    color: #d1d5db;
+    border: 1px solid #2c3145;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hint { font-size: 12px; color: #9ca3af; margin-bottom: 10px; }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div>
-    <div style="font-size:12px; color:#94a3b8;" id="uname">Oyuncu</div>
-    <div class="bal-box">⭐ <span id="balance">100.00</span></div>
+<!-- ÜST BAR -->
+<div class="top-bar">
+  <div class="left-wallet">
+    <div class="bal-pill" onclick="openDepositModal()" title="Bakiye yüklemek için bas">
+      <span>⭐</span>
+      <span id="balance">1000</span>
+    </div>
+    <button class="btn-top-add" onclick="openDepositModal()">+ Yükle</button>
+    <button class="btn-top-out" onclick="openWithdrawModal()">Çıkar</button>
   </div>
-  <button class="deposit-btn" onclick="openDeposit()">+ Yıldız Ekle</button>
+
+  <div class="brand-logo">
+    <span class="brand-yellow">Crystal</span><span class="brand-white">bet</span>
+  </div>
 </div>
 
+<!-- OYUN SEKMELERİ -->
 <div class="tabs">
   <div class="tab active" id="tab-crash" onclick="switchTab('crash')">✈️ Uçak (%40)</div>
   <div class="tab" id="tab-wheel" onclick="switchTab('wheel')">🎡 Çark (%30)</div>
@@ -108,7 +308,7 @@
   <div class="crash-screen">
     <div class="plane" id="plane">✈️</div>
     <div class="multiplier" id="mult">1.00x</div>
-    <div class="status-txt" id="crash-status">Yıldız koy ve uçuşu başlat</div>
+    <div class="status-txt" id="crash-status">Bahis gir ve uçuşu başlat</div>
   </div>
   <div class="input-row">
     <input type="number" id="crash-bet" value="100" min="1">
@@ -140,39 +340,62 @@
   <button class="action-btn" id="wheel-btn" onclick="handleWheelSpin()">ÇEVİR</button>
 </div>
 
-<!-- YILDIZ EKLEME MODALI -->
-<div class="modal" id="dep-modal">
+<!-- BAKİYE YÜKLEME MODALI (BOTDAN BAKİYE ALMA) -->
+<div class="modal" id="deposit-modal">
   <div class="modal-box">
-    <h3 style="margin-top:0;">⭐ Yıldız Ekle</h3>
-    <p style="font-size:13px; color:#94a3b8;">Test için bakiye ekle:</p>
+    <h3 class="modal-title">Botdan Bakiye Al</h3>
+    <p class="modal-sub">Yüklemek istediğin miktarı seç; seni bota yönlendirelim veya bot mesajı gönderelim.</p>
     <div class="pkg-grid">
-      <button class="pkg-btn" onclick="addStars(50)">+50 ⭐</button>
-      <button class="pkg-btn" onclick="addStars(100)">+100 ⭐</button>
-      <button class="pkg-btn" onclick="addStars(250)">+250 ⭐</button>
-      <button class="pkg-btn" onclick="addStars(500)">+500 ⭐</button>
+      <button class="pkg-btn" onclick="requestDepositFromBot(100)">100 ⭐</button>
+      <button class="pkg-btn" onclick="requestDepositFromBot(250)">250 ⭐</button>
+      <button class="pkg-btn" onclick="requestDepositFromBot(500)">500 ⭐</button>
+      <button class="pkg-btn" onclick="requestDepositFromBot(1000)">1000 ⭐</button>
     </div>
-    <button style="background:#334155; color:#fff; border:none; padding:10px 20px; border-radius:10px; width:100%;" onclick="closeDeposit()">Kapat</button>
+    <button class="modal-close" onclick="closeModal('deposit-modal')">Kapat</button>
+  </div>
+</div>
+
+<!-- BAKİYE ÇIKARMA MODALI (MİNİMUM 1000) -->
+<div class="modal" id="withdraw-modal">
+  <div class="modal-box">
+    <h3 class="modal-title">Bakiye Çıkar</h3>
+    <p class="modal-sub">Minimum çekim tutarı <b>1000</b> bakiyedir.</p>
+    <div class="input-row">
+      <input type="number" id="withdraw-amount" placeholder="Miktar (min 1000)" min="1000">
+    </div>
+    <div class="input-row">
+      <input type="text" id="withdraw-info" placeholder="Cüzdan / Kullanıcı adı bilgisi">
+    </div>
+    <div class="hint">Mevcut bakiye: <b id="modal-bal-txt">0</b></div>
+    <button class="action-btn" onclick="submitWithdraw()">ÇEKİM TALEBİ GÖNDER</button>
+    <button class="modal-close" onclick="closeModal('withdraw-modal')">Kapat</button>
   </div>
 </div>
 
 <script>
+  // Kendi botunun kullanıcı adını @ olmadan yaz
+  const BOT_USERNAME = "SeninBotKullaniciAdinBot";
+  const MIN_WITHDRAW = 1000;
+
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  if (tg) tg.expand();
-
-  const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-  document.getElementById('uname').innerText = tgUser ? ('@' + (tgUser.username || tgUser.first_name)) : 'Demo Oyuncu';
-
-  let balance = parseFloat(localStorage.getItem('star_casino_bal') || '200');
-  updateBalUI(balance);
-
-  function saveAndUpdateBal(newVal) {
-    balance = Math.max(0, parseFloat(newVal.toFixed(2)));
-    localStorage.setItem('star_casino_bal', balance);
-    updateBalUI(balance);
+  if (tg) {
+    tg.ready();
+    tg.expand();
   }
 
-  function updateBalUI(val) {
-    document.getElementById('balance').innerText = val.toFixed(2);
+  let balance = parseFloat(localStorage.getItem("crystalbet_bal") || "1000");
+  renderBalance();
+
+  function renderBalance() {
+    const clean = Number.isInteger(balance) ? balance.toString() : balance.toFixed(2);
+    document.getElementById("balance").innerText = clean;
+    document.getElementById("modal-bal-txt").innerText = clean;
+  }
+
+  function setBalance(newVal) {
+    balance = Math.max(0, parseFloat(newVal.toFixed(2)));
+    localStorage.setItem("crystalbet_bal", balance.toString());
+    renderBalance();
   }
 
   function notify(msg) {
@@ -185,17 +408,63 @@
   }
 
   function switchTab(tab) {
-    document.getElementById('tab-crash').classList.toggle('active', tab === 'crash');
-    document.getElementById('tab-wheel').classList.toggle('active', tab === 'wheel');
-    document.getElementById('game-crash').style.display = tab === 'crash' ? 'block' : 'none';
-    document.getElementById('game-wheel').style.display = tab === 'wheel' ? 'block' : 'none';
+    document.getElementById("tab-crash").classList.toggle("active", tab === "crash");
+    document.getElementById("tab-wheel").classList.toggle("active", tab === "wheel");
+    document.getElementById("game-crash").style.display = tab === "crash" ? "block" : "none";
+    document.getElementById("game-wheel").style.display = tab === "wheel" ? "block" : "none";
   }
 
-  function openDeposit() { document.getElementById('dep-modal').style.display = 'flex'; }
-  function closeDeposit() { document.getElementById('dep-modal').style.display = 'none'; }
-  function addStars(amount) {
-    saveAndUpdateBal(balance + amount);
-    closeDeposit();
+  function openDepositModal() {
+    document.getElementById("deposit-modal").style.display = "flex";
+  }
+
+  function openWithdrawModal() {
+    renderBalance();
+    document.getElementById("withdraw-modal").style.display = "flex";
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+  }
+
+  // Botdan bakiye alma aksiyonu
+  function requestDepositFromBot(amount) {
+    closeModal("deposit-modal");
+    const payload = JSON.stringify({ action: "deposit", amount: amount });
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id && tg.sendData) {
+      tg.sendData(payload);
+    } else if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(`https://t.me/${BOT_USERNAME}?start=yukle_${amount}`);
+    } else {
+      window.open(`https://t.me/${BOT_USERNAME}?start=yukle_${amount}`, "_blank");
+    }
+  }
+
+  // Minimum 1000 bakiye çekim kontrolü
+  function submitWithdraw() {
+    const amt = parseFloat(document.getElementById("withdraw-amount").value);
+    const info = document.getElementById("withdraw-info").value.trim();
+
+    if (!amt || amt < MIN_WITHDRAW) {
+      return notify("Minimum çekim tutarı 1000 olmalıdır!");
+    }
+    if (amt > balance) {
+      return notify("Bakiyen bu çekim için yetersiz!");
+    }
+    if (!info) {
+      return notify("Lütfen kullanıcı adı veya çekim bilgisini gir!");
+    }
+
+    setBalance(balance - amt);
+    closeModal("withdraw-modal");
+    document.getElementById("withdraw-amount").value = "";
+    document.getElementById("withdraw-info").value = "";
+
+    const reqData = JSON.stringify({ action: "withdraw", amount: amt, info: info });
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id && tg.sendData) {
+      tg.sendData(reqData);
+    }
+    notify(`${amt} bakiye için çekim talebi oluşturuldu.`);
   }
 
   // --- 1. UÇAK OYUNU (%40 KAZANMA ŞANSI) ---
@@ -206,30 +475,29 @@
   let crashTimer = null;
 
   function handleCrashAction() {
-    const btn = document.getElementById('crash-btn');
-    const multEl = document.getElementById('mult');
-    const statusEl = document.getElementById('crash-status');
-    const planeEl = document.getElementById('plane');
+    const btn = document.getElementById("crash-btn");
+    const multEl = document.getElementById("mult");
+    const statusEl = document.getElementById("crash-status");
+    const planeEl = document.getElementById("plane");
 
     if (!crashRunning) {
-      const bet = parseFloat(document.getElementById('crash-bet').value);
-      if (!bet || bet <= 0) return notify("Geçerli yıldız gir!");
-      if (bet > balance) return notify("Yetersiz yıldız!");
+      const bet = parseFloat(document.getElementById("crash-bet").value);
+      if (!bet || bet <= 0) return notify("Geçerli bir bahis gir!");
+      if (bet > balance) return notify("Yetersiz bakiye!");
 
-      saveAndUpdateBal(balance - bet);
+      setBalance(balance - bet);
       crashBet = bet;
       crashRunning = true;
       crashCurrent = 1.00;
 
-      // %40 ihtimalle 1.40x - 6.00x arası yükselir, %60 ihtimalle 1.01x - 1.35x civarı düşer
       crashTarget = (Math.random() < 0.40)
         ? parseFloat((1.40 + Math.random() * 4.60).toFixed(2))
         : parseFloat((1.01 + Math.random() * 0.34).toFixed(2));
 
-      multEl.className = 'multiplier';
-      statusEl.style.color = '#93c5fd';
+      multEl.className = "multiplier";
+      statusEl.style.color = "#9ca3af";
       statusEl.innerText = "Uçak yükseliyor! Düşmeden BOZDUR...";
-      btn.innerText = "BOZDUR (" + bet.toFixed(2) + " ⭐)";
+      btn.innerText = "BOZDUR (" + bet.toFixed(0) + ")";
       btn.className = "action-btn cashout";
 
       crashTimer = setInterval(() => {
@@ -240,24 +508,24 @@
           multEl.innerText = crashTarget.toFixed(2) + "x";
           multEl.className = "multiplier crashed";
           planeEl.innerText = "💥";
-          statusEl.style.color = '#ef4444';
-          statusEl.innerText = "UÇAK DÜŞTÜ! " + crashBet.toFixed(2) + " ⭐ gitti.";
+          statusEl.style.color = "#ef4444";
+          statusEl.innerText = "UÇAK DÜŞTÜ! " + crashBet + " bakiye gitti.";
           btn.innerText = "TEKRAR OYNA";
           btn.className = "action-btn";
         } else {
           multEl.innerText = crashCurrent.toFixed(2) + "x";
           planeEl.innerText = "✈️";
-          btn.innerText = "BOZDUR (" + (crashBet * crashCurrent).toFixed(2) + " ⭐)";
+          btn.innerText = "BOZDUR (" + (crashBet * crashCurrent).toFixed(2) + ")";
         }
       }, 120);
     } else {
       clearInterval(crashTimer);
       crashRunning = false;
       const winAmount = parseFloat((crashBet * crashCurrent).toFixed(2));
-      saveAndUpdateBal(balance + winAmount);
+      setBalance(balance + winAmount);
       multEl.className = "multiplier won";
-      statusEl.style.color = '#22c55e';
-      statusEl.innerText = "BOZDURDUN! +" + winAmount.toFixed(2) + " ⭐ kazandın!";
+      statusEl.style.color = "#22c55e";
+      statusEl.innerText = "BOZDURDUN! +" + winAmount + " kazandın!";
       btn.innerText = "UÇUŞU BAŞLAT";
       btn.className = "action-btn";
     }
@@ -269,23 +537,23 @@
 
   function handleWheelSpin() {
     if (wheelSpinning) return;
-    const bet = parseFloat(document.getElementById('wheel-bet').value);
-    if (!bet || bet <= 0) return notify("Geçerli yıldız gir!");
-    if (bet > balance) return notify("Yetersiz yıldız!");
+    const bet = parseFloat(document.getElementById("wheel-bet").value);
+    if (!bet || bet <= 0) return notify("Geçerli bir miktar gir!");
+    if (bet > balance) return notify("Yetersiz bakiye!");
 
     wheelSpinning = true;
-    document.getElementById('wheel-btn').disabled = true;
-    saveAndUpdateBal(balance - bet);
+    document.getElementById("wheel-btn").disabled = true;
+    setBalance(balance - bet);
 
-    const statusEl = document.getElementById('wheel-status');
-    const wheelEl = document.getElementById('wheel');
+    const statusEl = document.getElementById("wheel-status");
+    const wheelEl = document.getElementById("wheel");
     statusEl.style.color = "#facc15";
     statusEl.innerText = "Çark dönüyor...";
 
-    const won = Math.random() < 0.30; // %30 (100/30) kazanma şansı
+    const won = Math.random() < 0.30;
     const targetSectorAngle = won
-      ? (5 + Math.random() * 26)      // Beyaz dilim: 0-36 deg arası
-      : (42 + Math.random() * 312);   // Kırmızı dilim: 36-360 deg arası
+      ? (5 + Math.random() * 26)
+      : (42 + Math.random() * 312);
 
     const currentMod = ((wheelDeg % 360) + 360) % 360;
     const desiredFinalMod = (360 - targetSectorAngle) % 360;
@@ -298,14 +566,14 @@
     setTimeout(() => {
       if (won) {
         const payout = bet * 2;
-        saveAndUpdateBal(balance + payout);
+        setBalance(balance + payout);
         statusEl.style.color = "#22c55e";
-        statusEl.innerText = `🎉 BEYAZA GELDİ! ${payout.toFixed(2)} ⭐ kazandın!`;
+        statusEl.innerText = `BEYAZA GELDİ! ${payout} kazandın!`;
       } else {
         statusEl.style.color = "#ef4444";
-        statusEl.innerText = `❌ KIRMIZIYA GELDİ! ${bet.toFixed(2)} ⭐ gitti.`;
+        statusEl.innerText = `KIRMIZIYA GELDİ! ${bet} gitti.`;
       }
-      document.getElementById('wheel-btn').disabled = false;
+      document.getElementById("wheel-btn").disabled = false;
       wheelSpinning = false;
     }, 3450);
   }
